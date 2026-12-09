@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill & Tip Splitter</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- LEFT SECTION -->
+        <section class="left-panel">
+
+            <h1>Bill & Tip<br><span>Splitter</span></h1>
+
+            <p class="intro">
+                Split the bill with confidence. Add your numbers and see the total
+                per person update instantly.
+            </p>
+
+            <!-- BILL DETAILS -->
+            <div class="section">
+                <div class="section-heading">
+                    <h3>Bill details</h3>
+                    <span>01</span>
+                </div>
+
+                <label for="billAmount">Bill amount</label>
+
+                <div class="input-box">
+                    <span class="symbol" id="billSymbol">$</span>
+                    <input type="number" id="billAmount" value="12" min="0" step="0.01">
+                </div>
+            </div>
+
+            <!-- TIP SECTION -->
+            <div class="section">
+                <div class="section-heading">
+                    <h3>Choose your tip</h3>
+                    <span>02</span>
+                </div>
+
+                <div class="tip-buttons">
+                    <button class="tip-btn" data-tip="5">5%</button>
+                    <button class="tip-btn" data-tip="10">10%</button>
+                    <button class="tip-btn" data-tip="15">15%</button>
+                    <button class="tip-btn" data-tip="20">20%</button>
+                </div>
+
+                <label for="customTip">Or enter a custom tip</label>
+
+                <div class="input-box">
+                    <input type="number" id="customTip" value="2" min="0" max="100" step="0.1">
+                    <span class="symbol">%</span>
+                </div>
+            </div>
+
+            <!-- PEOPLE SECTION -->
+            <div class="section">
+                <div class="section-heading">
+                    <h3>Split between</h3>
+                    <span>03</span>
+                </div>
+
+                <label for="people">Number of people</label>
+
+                <div class="input-box">
+                    <input type="number" id="people" value="2" min="1" step="1">
+                    <span class="symbol">people</span>
+                </div>
+
+                <div class="settings">
+                    <div>
+                        <label for="currency">Currency</label>
+                        <select id="currency">
+                            <option value="USD">USD ($)</option>
+                            <option value="INR">INR (₹)</option>
+                            <option value="EUR">EUR (€)</option>
+                            <option value="GBP">GBP (£)</option>
+                        </select>
+                    </div>
+
+                    <label class="round-option">
+                        <input type="checkbox" id="roundUp">
+                        <span class="toggle"></span>
+                        Round up totals
+                    </label>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- RIGHT SECTION -->
+        <section class="right-panel">
+
+            <div class="result-heading">
+                <span class="eyebrow">YOUR SHARE</span>
+                <h2>It's that simple.</h2>
+                <p>Here's what each person pays when the bill is split evenly.</p>
+            </div>
+
+            <div class="total-section">
+                <span id="tipLabel">2% tip</span>
+                <h2 id="totalPerPerson">$6.12</h2>
+                <p>total per person</p>
+            </div>
+
+            <div class="result-details">
+
+                <div class="result-row">
+                    <span>Tip amount / person</span>
+                    <strong id="tipPerPerson">$0.12</strong>
+                </div>
+
+                <div class="result-row">
+                    <span>Bill / person</span>
+                    <strong id="billPerPerson">$6.00</strong>
+                </div>
+
+                <div class="result-row">
+                    <span>Group total</span>
+                    <strong id="groupTotal">$12.24</strong>
+                </div>
+
+            </div>
+
+            <button id="resetBtn" class="reset-btn">
+                ↻ &nbsp; Reset all fields
+            </button>
+
+        </section>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoppie — Fresh Groceries, Everyday Essentials &amp; Curated Luxury</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <span class="announcement-dot" aria-hidden="true"></span>
+        <span>Curated daily groceries, beauty &amp; luxury timepieces · Live USD → INR pricing across every item</span>
+    </div>
+
+    <!-- Navbar -->
+    <nav aria-label="Primary navigation">
+        <div class="brand-search">
+            <a class="logo" href="#top">
+                <span class="logo-mark" aria-hidden="true">S</span>
+                <span class="logo-text">Shoppie</span>
+            </a>
+            <label class="nav-search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input id="product-search" type="search" placeholder="Search groceries, watches, beauty..."
+                    aria-label="Search your items">
+            </label>
+        </div>
+        <div class="nav-links">
+            <a href="#top" data-category="all" class="active">Home</a>
+            <a href="#products-section" data-category="all" data-scroll-to="products-section">Products</a>
+            <div class="category-dropdown">
+                <button class="category-toggle" id="category-toggle" type="button"
+                    aria-expanded="false" aria-controls="category-menu">
+                    Categories <span aria-hidden="true">▾</span>
+                </button>
+                <div class="category-menu" id="category-menu">
+                    <a href="#products-section" data-category="all" data-scroll-to="products-section">All</a>
+                    <a href="#products-section" data-category="grocery" data-scroll-to="products-section">Grocery</a>
+                    <a href="#products-section" data-category="non-veg" data-scroll-to="products-section">Non-veg</a>
+                    <a href="#products-section" data-category="veg" data-scroll-to="products-section">Veg</a>
+                    <a href="#products-section" data-category="cosmetics" data-scroll-to="products-section">Cosmetics</a>
+                    <a href="#products-section" data-category="watches" data-scroll-to="products-section">Watches</a>
+                </div>
+            </div>
+            <a href="#contact">Contact Us</a>
+        </div>
+        <div class="nav-actions">
+            <button class="nav-action nav-action--cart" id="cart-toggle" type="button"
+                aria-haspopup="dialog" aria-controls="cart-dialog">
+                <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                <span>Cart</span>
+                <span class="cart-count" id="cart-count">0</span>
+            </button>
+            <button class="nav-action nav-action--like" id="like-toggle" type="button"
+                aria-pressed="false" title="Filter saved wishlist items">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                <span>Wishlist</span>
+                <span class="wishlist-count" id="wishlist-count">0</span>
+            </button>
+            <button class="nav-action" id="signin-toggle" type="button"
+                aria-haspopup="dialog" aria-controls="signin-dialog">
+                <i class="fa-regular fa-user" aria-hidden="true"></i>
+                <span id="signin-label">Sign in</span>
+            </button>
+        </div>
+    </nav>
+
+    <main id="top">
+        <!-- Hero Section -->
+        <section class="hero" aria-label="Featured storefront banner">
+            <div class="hero-card">
+                <div class="hero-copy">
+                    <span class="hero-eyebrow">
+                        <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+                        Fresh arrivals &amp; curated essentials
+                    </span>
+                    <h1 class="hero-title">Modern living starts with a smarter basket.</h1>
+                    <p class="hero-subtitle">
+                        Shop crisp farm produce, pantry staples, skincare, fragrances, and collector timepieces — all with transparent live INR pricing and seamless checkout.
+                    </p>
+                    <div class="hero-cta-group">
+                        <a href="#products-section" class="hero-btn hero-btn--primary" id="hero-shop-now">
+                            Explore Collection
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <button type="button" class="hero-btn hero-btn--secondary"
+                            data-category="grocery" data-category-label="Grocery" data-scroll-to="products-section">
+                            <i class="fa-solid fa-basket-shopping" aria-hidden="true"></i>
+                            Shop Groceries
+                        </button>
+                    </div>
+                    <div class="hero-stats" aria-label="Storefront highlights">
+                        <div class="hero-stat">
+                            <strong>190+</strong>
+                            <span>Curated Items</span>
+                        </div>
+                        <div class="hero-stat-divider" aria-hidden="true"></div>
+                        <div class="hero-stat">
+                            <strong>Live INR</strong>
+                            <span>Auto Exchange Rate</span>
+                        </div>
+                        <div class="hero-stat-divider" aria-hidden="true"></div>
+                        <div class="hero-stat">
+                            <strong>5+</strong>
+                            <span>Departments</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-image-stage">
+                        <div class="hero-orb hero-orb--one" aria-hidden="true"></div>
+                        <div class="hero-orb hero-orb--two" aria-hidden="true"></div>
+                        <img src="assets/image.png"
+                            alt="Green shopping basket filled with fresh vegetables, fruits, bread, milk, eggs, and pantry staples"
+                            class="hero-image">
+                        <div class="hero-badge hero-badge--top">
+                            <span class="hero-badge-dot" aria-hidden="true"></span>
+                            <div>
+                                <strong>Fresh Daily Harvest</strong>
+                                <span>Produce, Dairy &amp; Pantry</span>
+                            </div>
+                        </div>
+                        <div class="hero-badge hero-badge--bottom">
+                            <i class="fa-solid fa-star" aria-hidden="true"></i>
+                            <div>
+                                <strong>Top Rated Catalog</strong>
+                                <span>Verified Reviews &amp; Specs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Department Bento Grid -->
+        <section class="departments-section" aria-label="Shop by department">
+            <div class="section-mini-head">
+                <span class="section-kicker">Browse Departments</span>
+                <h2>Curated aisles for every mood</h2>
+            </div>
+            <div class="department-grid">
+                <button type="button" class="department-card department-card--grocery"
+                    data-category="grocery" data-category-label="Grocery" data-scroll-to="products-section">
+                    <span class="department-icon"><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i></span>
+                    <div class="department-copy">
+                        <strong>Fresh Groceries</strong>
+                        <span>Fruits, bakery &amp; pantry</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square department-arrow" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="department-card department-card--veg"
+                    data-category="veg" data-category-label="Veg" data-scroll-to="products-section">
+                    <span class="department-icon"><i class="fa-solid fa-carrot" aria-hidden="true"></i></span>
+                    <div class="department-copy">
+                        <strong>Garden Veg</strong>
+                        <span>Plant-forward daily picks</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square department-arrow" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="department-card department-card--nonveg"
+                    data-category="non-veg" data-category-label="Non-veg" data-scroll-to="products-section">
+                    <span class="department-icon"><i class="fa-solid fa-drumstick-bite" aria-hidden="true"></i></span>
+                    <div class="department-copy">
+                        <strong>Protein &amp; Non-Veg</strong>
+                        <span>Fresh cuts, eggs &amp; seafood</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square department-arrow" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="department-card department-card--cosmetics"
+                    data-category="cosmetics" data-category-label="Cosmetics" data-scroll-to="products-section">
+                    <span class="department-icon"><i class="fa-solid fa-spray-can-sparkles" aria-hidden="true"></i></span>
+                    <div class="department-copy">
+                        <strong>Beauty &amp; Care</strong>
+                        <span>Skincare, scents &amp; glow</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square department-arrow" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="department-card department-card--watches"
+                    data-category="watches" data-category-label="Watches" data-scroll-to="products-section">
+                    <span class="department-icon"><i class="fa-regular fa-clock" aria-hidden="true"></i></span>
+                    <div class="department-copy">
+                        <strong>Signature Watches</strong>
+                        <span>Classic &amp; collector pieces</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square department-arrow" aria-hidden="true"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Catalog Section -->
+        <section class="catalog-section" id="products-section">
+            <div class="catalog-header">
+                <div class="heading">
+                    <h1>Our Products</h1>
+                    <p>Explore our latest products</p>
+                </div>
+                <div class="catalog-controls">
+                    <div class="category-pills" role="navigation" aria-label="Quick category filter">
+                        <button type="button" class="category-pill active" data-category="all" data-category-label="All">All</button>
+                        <button type="button" class="category-pill" data-category="grocery" data-category-label="Grocery">Grocery</button>
+                        <button type="button" class="category-pill" data-category="veg" data-category-label="Veg">Veg</button>
+                        <button type="button" class="category-pill" data-category="non-veg" data-category-label="Non-veg">Non-veg</button>
+                        <button type="button" class="category-pill" data-category="cosmetics" data-category-label="Cosmetics">Cosmetics</button>
+                        <button type="button" class="category-pill" data-category="watches" data-category-label="Watches">Watches</button>
+                    </div>
+                    <div class="catalog-meta">
+                        <span class="products-count" id="products-count" aria-live="polite">Loading catalog...</span>
+                        <label class="sort-control" for="product-sort">
+                            <i class="fa-solid fa-arrow-up-wide-short" aria-hidden="true"></i>
+                            <select id="product-sort" aria-label="Sort products">
+                                <option value="featured">Featured</option>
+                                <option value="price-asc">Price: Low to High</option>
+                                <option value="price-desc">Price: High to Low</option>
+                                <option value="rating-desc">Top Rated</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products -->
+            <section class="products" id="products" aria-live="polite">
+                <div class="product-skeleton" aria-hidden="true"></div>
+                <div class="product-skeleton" aria-hidden="true"></div>
+                <div class="product-skeleton" aria-hidden="true"></div>
+                <div class="product-skeleton" aria-hidden="true"></div>
+                <div class="product-skeleton" aria-hidden="true"></div>
+                <div class="product-skeleton" aria-hidden="true"></div>
+                <div class="product-skeleton" aria-hidden="true"></div>
+                <div class="product-skeleton" aria-hidden="true"></div>
+            </section>
+        </section>
+
+        <!-- Collector Spotlight -->
+        <section class="spotlight-section" aria-label="Featured luxury timepiece">
+            <div class="spotlight-card">
+                <div class="spotlight-copy">
+                    <span class="spotlight-kicker">Collector&apos;s Spotlight</span>
+                    <h2>Graff Diamond Hallucination</h2>
+                    <p>
+                        One of the world&apos;s rarest multi-colored fancy diamond timepieces — available exclusively in our Watches showcase with instant INR valuation.
+                    </p>
+                    <div class="spotlight-actions">
+                        <button type="button" class="hero-btn hero-btn--accent" id="spotlight-view-btn">
+                            Inspect Timepiece
+                            <i class="fa-solid fa-gem" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="hero-btn hero-btn--ghost"
+                            data-category="watches" data-category-label="Watches" data-scroll-to="products-section">
+                            Browse All Watches
+                        </button>
+                    </div>
+                </div>
+                <div class="spotlight-visual">
+                    <div class="spotlight-frame">
+                        <img src="assets/floral-luxury-watch.png" alt="Graff Diamond Hallucination multi-colored diamond watch">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Value Strip -->
+        <section class="value-strip" aria-label="Why shop with Shoppie">
+            <div class="value-item">
+                <div class="value-icon"><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i></div>
+                <div>
+                    <h2>Fresh &amp; Curated</h2>
+                    <p>Handpicked groceries, vegan &amp; non-veg staples, and lifestyle favorites.</p>
+                </div>
+            </div>
+            <div class="value-item">
+                <div class="value-icon"><i class="fa-solid fa-tags" aria-hidden="true"></i></div>
+                <div>
+                    <h2>Transparent INR Pricing</h2>
+                    <p>Automatic conversion to Indian Rupees on every item and cart total.</p>
+                </div>
+            </div>
+            <div class="value-item">
+                <div class="value-icon"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i></div>
+                <div>
+                    <h2>Slide-Over Cart</h2>
+                    <p>Persistent browser cart with instant quantity controls and order summary.</p>
+                </div>
+            </div>
+            <div class="value-item">
+                <div class="value-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
+                <div>
+                    <h2>Verified Product Specs</h2>
+                    <p>Inspect ratings, stock status, warranty, and customer reviews anytime.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer / Contact -->
+    <footer class="site-footer" id="contact">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="#top">
+                    <span class="logo-mark" aria-hidden="true">S</span>
+                    <span class="logo-text">Shoppie</span>
+                </a>
+                <p>Your modern neighborhood storefront for fresh groceries, household essentials, cosmetics, and statement watches.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Departments</h3>
+                <ul>
+                    <li><a href="#products-section" data-category="all" data-scroll-to="products-section">All Products</a></li>
+                    <li><a href="#products-section" data-category="grocery" data-scroll-to="products-section">Grocery</a></li>
+                    <li><a href="#products-section" data-category="veg" data-scroll-to="products-section">Veg Essentials</a></li>
+                    <li><a href="#products-section" data-category="cosmetics" data-scroll-to="products-section">Cosmetics</a></li>
+                    <li><a href="#products-section" data-category="watches" data-scroll-to="products-section">Watches</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Customer Care</h3>
+                <ul class="footer-contact-list">
+                    <li><i class="fa-regular fa-envelope" aria-hidden="true"></i> support@shoppie.demo</li>
+                    <li><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 1800-000-4242</li>
+                    <li><i class="fa-regular fa-clock" aria-hidden="true"></i> Daily, 8:00 AM – 10:00 PM IST</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Stay Updated</h3>
+                <p class="footer-newsletter-copy">Get weekly fresh arrival notes and seasonal highlights.</p>
+                <form class="footer-newsletter" id="newsletter-form">
+                    <input type="email" id="newsletter-email" placeholder="you@example.com"
+                        aria-label="Email for newsletter" required>
+                    <button type="submit" aria-label="Subscribe">
+                        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Shoppie. Designed for modern everyday &amp; luxury shopping.</p>
+            <a href="#top" class="back-to-top">Back to top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+        </div>
+    </footer>
+
+    <dialog class="product-dialog cart-dialog" id="cart-dialog" aria-labelledby="cart-dialog-title">
+        <div class="product-dialog-header">
+            <h2 id="cart-dialog-title">Your Cart</h2>
+            <button class="product-dialog-close" id="close-cart-dialog" type="button"
+                aria-label="Close cart">&times;</button>
+        </div>
+        <div class="product-dialog-content" id="cart-content">
+            <p class="product-detail-status">Your cart is empty.</p>
+        </div>
+    </dialog>
+
+    <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
+        <div class="product-dialog-header">
+            <h2 id="product-dialog-title">Product Details</h2>
+            <button class="product-dialog-close" id="close-product-dialog" type="button"
+                aria-label="Close product details">&times;</button>
+        </div>
+        <div class="product-dialog-content" id="product-detail-content">
+            <p class="product-detail-status" role="status">Loading product details...</p>
+        </div>
+    </dialog>
+
+    <dialog class="product-dialog auth-dialog" id="signin-dialog" aria-labelledby="signin-dialog-title">
+        <div class="product-dialog-header">
+            <h2 id="signin-dialog-title">Sign in to Shoppie</h2>
+            <button class="product-dialog-close" id="close-signin-dialog" type="button"
+                aria-label="Close sign in">&times;</button>
+        </div>
+        <div class="product-dialog-content">
+            <form class="auth-form" id="signin-form">
+                <p class="checkout-note">Demo sign-in only. Enter your name to personalize your session.</p>
+                <label class="checkout-field checkout-field--wide" for="signin-name">
+                    <span>Your name</span>
+                    <input id="signin-name" name="name" type="text" placeholder="e.g. Aarav" required>
+                </label>
+                <label class="checkout-field checkout-field--wide" for="signin-email">
+                    <span>Email address</span>
+                    <input id="signin-email" name="email" type="email" placeholder="you@example.com" required>
+                </label>
+                <div class="checkout-actions">
+                    <button class="checkout-back-button" id="cancel-signin-dialog" type="button">Cancel</button>
+                    <button class="buy-now-button" type="submit">Continue</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <p class="cart-feedback" id="cart-feedback" role="status" aria-live="polite"></p>
+
+    <script src="js/state.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
