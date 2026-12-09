@@ -29,6 +29,31 @@ const emailJsConfig = {
   publicKey: 'YOUR_EMAILJS_PUBLIC_KEY',
 }
 
+let emailJsInitialized = false
+
+const hasValidEmailJsConfig = () =>
+  Object.values(emailJsConfig).every((value) => {
+    const trimmed = String(value || '').trim()
+    return Boolean(trimmed) && !trimmed.startsWith('YOUR_')
+  })
+
+const ensureEmailJsReady = () => {
+  if (!hasValidEmailJsConfig()) {
+    throw new Error(
+      'EmailJS is not configured. Set serviceId, templateId, and publicKey in services.js.',
+    )
+  }
+
+  if (typeof emailjs === 'undefined' || typeof emailjs.send !== 'function') {
+    throw new Error('EmailJS SDK failed to load. Check your network connection and try again.')
+  }
+
+  if (!emailJsInitialized && typeof emailjs.init === 'function') {
+    emailjs.init({ publicKey: emailJsConfig.publicKey })
+    emailJsInitialized = true
+  }
+}
+
 const formatPrice = (price) => `₹${price.toFixed(2)}`
 
 const escapeHtml = (value) =>
@@ -183,45 +208,54 @@ bookingForm?.addEventListener('submit', async (event) => {
 
   const submitButton = bookingForm.querySelector('button[type="submit"]')
   const selectedItems = selectedServices
-    .map((service) => `${service.name} - ${formatPrice(service.price)}`)
+    .map((service, index) => `${index + 1}. ${service.name} - ${formatPrice(service.price)}`)
     .join('\n')
   const total = selectedServices.reduce((sum, service) => sum + service.price, 0)
+  const bookingRef = `FF-${Math.floor(1000 + Math.random() * 9000)}`
+  const bookingDate = new Date().toLocaleString('en-IN', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  })
 
-  showBookingStatus('Sending your booking request...', false)
+  showBookingStatus('Sending your booking confirmation email...', false)
   if (submitButton) submitButton.disabled = true
 
-  const isEmailJsConfigured =
-    !Object.values(emailJsConfig).some((value) => value.startsWith('YOUR_')) &&
-    typeof emailjs !== 'undefined' &&
-    typeof emailjs.send === 'function'
-
   try {
-    if (isEmailJsConfigured) {
-      await emailjs.send(
-        emailJsConfig.serviceId,
-        emailJsConfig.templateId,
-        {
-          user_name: userName,
-          user_email: userEmail,
-          user_phone: userPhone,
-          services: selectedItems,
-          total_amount: formatPrice(total),
-        },
-        { publicKey: emailJsConfig.publicKey },
-      )
-    } else {
-      await new Promise((resolve) => setTimeout(resolve, 400))
-    }
+    ensureEmailJsReady()
 
-    const bookingRef = `FF-${Math.floor(1000 + Math.random() * 9000)}`
+    await emailjs.send(
+      emailJsConfig.serviceId,
+      emailJsConfig.templateId,
+      {
+        booking_ref: bookingRef,
+        booking_date: bookingDate,
+        to_name: userName,
+        to_email: userEmail,
+        reply_to: userEmail,
+        user_name: userName,
+        user_email: userEmail,
+        user_phone: userPhone,
+        services: selectedItems,
+        item_count: selectedServices.length,
+        total_amount: formatPrice(total),
+      },
+      { publicKey: emailJsConfig.publicKey },
+    )
+
     bookingForm.reset()
     showBookingStatus(
-      `Thank you, ${userName}! Booking ${bookingRef} (${selectedServices.length} item${selectedServices.length > 1 ? 's' : ''}, ${formatPrice(total)}) is confirmed.`,
+      `Thank you, ${userName}! Booking ${bookingRef} (${selectedServices.length} item${selectedServices.length > 1 ? 's' : ''}, ${formatPrice(total)}) is confirmed. Confirmation email sent to ${userEmail}.`,
       false,
     )
   } catch (error) {
     console.error('EmailJS booking request failed:', error)
-    showBookingStatus('Could not send your booking request. Please try again.', true)
+    const isConfigOrSdkError =
+      !hasValidEmailJsConfig() || typeof emailjs === 'undefined' || typeof emailjs.send !== 'function'
+    const fallbackMessage = 'Could not send your booking confirmation email. Please try again.'
+    showBookingStatus(
+      isConfigOrSdkError && error instanceof Error ? error.message : fallbackMessage,
+      true,
+    )
   } finally {
     if (submitButton) submitButton.disabled = false
   }
