@@ -57,7 +57,16 @@
     function renderCount() {
         const quantity = getQuantity();
         elements.cartCount.textContent = String(quantity);
-        elements.cartToggle.setAttribute("aria-label", `Add to cart, ${quantity} items`);
+        if (elements.mobileCartCount) {
+            elements.mobileCartCount.textContent = String(quantity);
+        }
+        elements.cartToggle.setAttribute("aria-label", `Cart, ${quantity} items`);
+    }
+
+    function syncProductCards() {
+        if (state.products.length > 0 && shop.products?.render) {
+            shop.products.render(state.category);
+        }
     }
 
     function add(product) {
@@ -92,6 +101,7 @@
         }
 
         renderCount();
+        syncProductCards();
         const saved = save();
         feedback(
             saved ? `${product.title} added to cart.` : "Cart changed, but couldn't save it in this browser.",
@@ -178,12 +188,20 @@
         amount.textContent = `Subtotal: ${utils.formatRupeeAmount(subtotal)}`;
         total.append(count, amount);
 
+        const footerActions = document.createElement("div");
+        footerActions.className = "cart-footer-actions";
+        const clearBtn = document.createElement("button");
+        clearBtn.className = "cart-clear-button";
+        clearBtn.type = "button";
+        clearBtn.id = "cart-clear";
+        clearBtn.textContent = "Clear";
         const checkout = document.createElement("button");
         checkout.className = "buy-now-button";
         checkout.type = "button";
         checkout.id = "cart-checkout";
         checkout.textContent = "Proceed to checkout";
-        footer.append(total, checkout);
+        footerActions.append(clearBtn, checkout);
+        footer.append(total, footerActions);
         layout.append(list, footer);
         elements.cartContent.append(layout);
     }
@@ -197,6 +215,7 @@
         const purchased = new Set(keys);
         state.cartItems = state.cartItems.filter((item) => !purchased.has(item.key));
         renderCount();
+        syncProductCards();
         const saved = save();
         if (!saved) {
             feedback("Demo checkout completed, but the saved cart could not be updated.", true);
@@ -220,6 +239,15 @@
                 shop.checkout.startFromCart();
                 return;
             }
+            if (button.id === "cart-clear") {
+                state.cartItems = [];
+                renderCount();
+                syncProductCards();
+                save();
+                render();
+                feedback("Cart cleared.");
+                return;
+            }
 
             const action = button.dataset.cartAction;
             const item = state.cartItems.find((cartItem) => cartItem.key === button.dataset.cartKey);
@@ -234,6 +262,7 @@
                 state.cartItems = state.cartItems.filter((cartItem) => cartItem.key !== item.key);
             }
             renderCount();
+            syncProductCards();
             if (!save()) {
                 feedback("Cart changed, but couldn't save it in this browser.", true);
             }
@@ -244,6 +273,7 @@
             if (event.key === storageKey) {
                 state.cartItems = loadSavedCart();
                 renderCount();
+                syncProductCards();
                 if (elements.cartDialog.open) {
                     render();
                 }

@@ -3,7 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shoppie — Fresh Groceries, Everyday Essentials &amp; Curated Luxury</title>
+    <title>Shoppie — Modern Storefront for Groceries, Essentials &amp; Luxury</title>
+    <script>
+        (() => {
+            try {
+                const saved = localStorage.getItem("shoppie-theme");
+                const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+                const theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+                document.documentElement.dataset.theme = theme;
+            } catch {
+                document.documentElement.dataset.theme = "light";
+            }
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -30,6 +42,10 @@
                 <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                 <input id="product-search" type="search" placeholder="Search groceries, watches, beauty..."
                     aria-label="Search your items">
+                <button class="search-clear" id="search-clear" type="button" aria-label="Clear search" hidden>
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+                <kbd class="search-kbd" id="search-kbd" aria-hidden="true">/</kbd>
             </label>
         </div>
         <div class="nav-links">
@@ -52,6 +68,11 @@
             <a href="#contact">Contact Us</a>
         </div>
         <div class="nav-actions">
+            <button class="nav-action nav-action--theme" id="theme-toggle" type="button"
+                aria-label="Switch to dark mode" aria-pressed="false" title="Toggle light/dark mode">
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                <span class="theme-label" id="theme-label">Dark</span>
+            </button>
             <button class="nav-action nav-action--cart" id="cart-toggle" type="button"
                 aria-haspopup="dialog" aria-controls="cart-dialog">
                 <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
@@ -212,6 +233,16 @@
                     </div>
                     <div class="catalog-meta">
                         <span class="products-count" id="products-count" aria-live="polite">Loading catalog...</span>
+                        <div class="view-switcher" role="group" aria-label="Product layout view">
+                            <button type="button" class="view-btn active" id="view-grid" data-view="grid"
+                                aria-pressed="true" title="Grid view" aria-label="Grid view">
+                                <i class="fa-solid fa-grip" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="view-btn" id="view-list" data-view="list"
+                                aria-pressed="false" title="List view" aria-label="List view">
+                                <i class="fa-solid fa-list" aria-hidden="true"></i>
+                            </button>
+                        </div>
                         <label class="sort-control" for="product-sort">
                             <i class="fa-solid fa-arrow-up-wide-short" aria-hidden="true"></i>
                             <select id="product-sort" aria-label="Sort products">
@@ -223,6 +254,7 @@
                         </label>
                     </div>
                 </div>
+                <div class="active-filters" id="active-filters" hidden></div>
             </div>
 
             <!-- Products -->
@@ -391,6 +423,33 @@
             </form>
         </div>
     </dialog>
+
+    <button class="scroll-top-fab" id="scroll-top-fab" type="button" aria-label="Scroll back to top" hidden>
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <nav class="mobile-app-bar" aria-label="Mobile quick actions">
+        <a href="#top" class="mobile-app-item" data-category="all">
+            <i class="fa-solid fa-house" aria-hidden="true"></i>
+            <span>Home</span>
+        </a>
+        <a href="#products-section" class="mobile-app-item" data-category="all" data-scroll-to="products-section">
+            <i class="fa-solid fa-border-all" aria-hidden="true"></i>
+            <span>Shop</span>
+        </a>
+        <button type="button" class="mobile-app-item" id="mobile-wishlist-btn">
+            <i class="fa-regular fa-heart" aria-hidden="true"></i>
+            <span>Saved (<strong id="mobile-wishlist-count">0</strong>)</span>
+        </button>
+        <button type="button" class="mobile-app-item" id="mobile-cart-btn">
+            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+            <span>Cart (<strong id="mobile-cart-count">0</strong>)</span>
+        </button>
+        <button type="button" class="mobile-app-item" id="mobile-theme-btn">
+            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+            <span>Theme</span>
+        </button>
+    </nav>
 
     <p class="cart-feedback" id="cart-feedback" role="status" aria-live="polite"></p>
 

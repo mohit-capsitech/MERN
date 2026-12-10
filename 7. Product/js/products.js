@@ -58,6 +58,9 @@
                 filteredProducts.length === 1 ? "product" : "products"
             }`;
         }
+        if (typeof shop.renderActiveFilters === "function") {
+            shop.renderActiveFilters();
+        }
 
         if (filteredProducts.length === 0) {
             const message = document.createElement("div");
@@ -155,11 +158,12 @@
 
             const actions = document.createElement("div");
             actions.className = "product-card-actions";
+            const inCartItem = state.cartItems.find((item) => item.key === productKey);
             const addButton = document.createElement("button");
             addButton.type = "button";
-            addButton.className = "add-to-cart-button";
+            addButton.className = `add-to-cart-button${inCartItem ? " in-cart" : ""}`;
             addButton.dataset.productIndex = productIndex;
-            addButton.textContent = "Add to cart";
+            addButton.textContent = inCartItem ? `In cart (${inCartItem.quantity}) +` : "Add to cart";
             const viewButton = document.createElement("button");
             viewButton.type = "button";
             viewButton.className = "view-product-button";
